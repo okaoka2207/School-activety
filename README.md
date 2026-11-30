@@ -5,34 +5,64 @@
 情報技術検定2級の過去問（第66回〜第76回）を、回ごとに**問題用紙・解答用紙・答え**の3つで配るためのページです。
 ボタンを押すとPDFが新しいタブで開き、そのまま印刷も保存もできます。
 
+回ごとに、その回のファイルを**1つのPDFにまとめたもの**も置いてあります（ZIPではないので、スマホでもそのまま開けます）。
+
+- **3点セット** … 問題用紙＋解答用紙＋答え（答えは最後のページ）
+- **問題＋解答用紙** … 答えを配らずに演習させたいとき用
+
 ビルドも外部サービスも不要で、HTMLとPDFだけで動きます。GitHub Pages に置けば、URLを配るだけで誰でも使えます。
 
 ## ファイル構成
 
 ```
 .
-├── index.html        ← ページ本体（回の一覧もこの中）
-├── pdfs/             ← 過去問PDF（1回につき3ファイル）
-│   ├── 76-2-q.pdf    ← 問題用紙
-│   ├── 76-2-s.pdf    ← 解答用紙
-│   ├── 76-2-a.pdf    ← 答え（標準解答）
+├── index.html              ← ページ本体（回の一覧もこの中）
+├── pdfs/                   ← 過去問PDF
+│   ├── 76-2-q.pdf          ← 問題用紙
+│   ├── 76-2-s.pdf          ← 解答用紙
+│   ├── 76-2-a.pdf          ← 答え（標準解答）
+│   ├── 76-2-set3.pdf       ← 上の3つを1つに結合したPDF
+│   ├── 76-2-set2.pdf       ← 問題用紙＋解答用紙のPDF
+│   ├── joho-kentei-2kyu-all.zip  ← 全回まとめ（ページ上部のボタン）
 │   └── …
+├── tools/make-bundles.py   ← まとめPDFを作り直すスクリプト
 └── README.md
 ```
 
 収録済み：第66回〜第76回の11回分（2級・問題用紙／解答用紙／答え）
 未収録：第77回（2027年1月実施予定のため、まだ問題がありません）
 
-`pdfs/joho-kentei-2kyu-all.zip` は全PDFをまとめたZIPです。ページ上部の「まとめてダウンロード」ボタンがこれを使います。
 ## 公開のしかた（GitHub Pages）
 
-1. GitHubで新しいリポジトリを作る（Public）
-2. このフォルダの中身をアップロードする（`index.html` がリポジトリ直下に来るように、`pdfs/` も同じ階層に置く）
-3. **Settings → Pages** を開く
-4. Source を `Deploy from a branch`、Branch を `main` / `(root)` にして Save
-5. 1〜2分待つと `https://<ユーザー名>.github.io/<リポジトリ名>/` で公開される
+### 先に確認：リポジトリはPublicか
 
-以降は、PDFを足してコミットするだけで反映されます。
+**無料プラン（Free）では、PrivateリポジトリのGitHub Pagesは使えません。**
+Privateのままだと Settings → Pages に公開元の選択が出ず、アップグレードの表示になります。
+
+- 無料で公開する → リポジトリをPublicにする
+　Settings → General → 一番下の Danger Zone → Change repository visibility → Public
+- Privateのまま公開する → GitHub Pro（有料）以上にする
+　※ どちらの場合も、公開されたサイト自体は誰でも見られます（URLを知っていれば）。
+
+### 手順（ブランチ公開・いちばん簡単）
+
+1. **Settings** を開く（表示されないときは上部の `…` メニューから）
+2. 左サイドバーの **Code and automation** セクション → **Pages**
+3. **Build and deployment** の **Source** を開く
+4. 既定は `GitHub Actions` になっているので、**`Deploy from a branch`** に切り替える
+5. Branch = `main`、フォルダ = `/(root)` を選んで **Save**
+6. 1〜2分後、同じ画面の上部に `Your site is live at https://…` とURLが出る
+
+`index.html` はリポジトリ直下、PDFは `pdfs/` に置きます（このフォルダ構成のまま）。
+
+### 手順（GitHub Actions で公開する場合）
+
+Source で `GitHub Actions` を選ぶ方式です。`.github/workflows/pages.yml` を同梱してあるので、
+そのままコミットすれば push のたびに自動でデプロイされます。
+
+1. Source を `GitHub Actions` にする
+2. `main` にpushする（または Actions タブ →「Deploy to GitHub Pages」→ Run workflow）
+3. 数十秒でデプロイ完了。Settings → Pages にURLが出る
 
 ## PDFを追加する
 
@@ -42,11 +72,13 @@
 pdfs/<回>-2-<種類>.pdf
 ```
 
-| 種類 | 意味 |
-|---|---|
-| `q` | 問題用紙 |
-| `s` | 解答用紙 |
+
+| 種類  | 意味       |
+| --- | -------- |
+| `q` | 問題用紙     |
+| `s` | 解答用紙     |
 | `a` | 答え（標準解答） |
+
 
 例：第73回の2級なら `pdfs/73-2-q.pdf`、`pdfs/73-2-s.pdf`、`pdfs/73-2-a.pdf`
 
@@ -66,21 +98,28 @@ pdfs/<回>-2-<種類>.pdf
 
 3つ揃っていなくても大丈夫です。書かなかった種類は自動で「準備中」になります。
 
-### 3. 一括ダウンロード用のZIPを作り直す
+### 3. まとめPDFを作り直す
 
-ページ上部の「まとめてダウンロード」は `pdfs/joho-kentei-2kyu-all.zip` を配っているだけなので、
-PDFを足したらこのZIPも作り直します。ターミナルでこのフォルダに移動して：
+PDFを足したら、回ごとのまとめPDFと全回ZIPを作り直します。このフォルダで：
 
 ```bash
-cd pdfs
-zip -j joho-kentei-2kyu-all.zip *.pdf
+pip install pymupdf       # 初回だけ
+python3 tools/make-bundles.py
 ```
 
-（`-j` はフォルダ構造を入れないオプションです。ファイル名は `76-2-q.pdf` のような半角のまま入ります）
+`index.html` の内容を読んで、`pdfs/` に次を作ります。
+
+- `76-2-set3.pdf`（問題用紙＋解答用紙＋答え）
+- `76-2-set2.pdf`（問題用紙＋解答用紙）
+- `joho-kentei-2kyu-all.zip`（全回）
+
+手元にPythonがない場合は、[PDF結合ツール](https://www.ilovepdf.com/ja/merge_pdf)などで
+`73-2-q.pdf` + `73-2-s.pdf`（+ `73-2-a.pdf`）を結合して `73-2-set3.pdf` / `73-2-set2.pdf` の名前で置けば同じ結果になります。
 
 ### 4. 確認
 
 ページを再読み込みすると、その回のボタンが有効になります。
+
 ## 「準備中」について
 
 PDFが入っていない回・種類は「準備中」と表示されます。第77回は実施前なので「2027年1月実施予定」と出ます。
@@ -92,3 +131,5 @@ PDFが入っていない回・種類は「準備中」と表示されます。�
 - 合格基準は2級70点以上（100点満点、試験時間50分）です。
 - このページはPDFを配信するだけの静的なページです。URLを誰でも開ける状態になるので、配布範囲に注意してください。限定したい場合は、PrivateリポジトリにしてGitHub Pagesを使わず、校内の共有フォルダ等で配る形になります。
 - 1ファイル100MBまで（GitHubの制限）。今回のPDFは1回あたり約250KBです。
+
+&nbsp;
