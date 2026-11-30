@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>情報技術検定 2級 過去問</title>
+<meta name="description" content="情報技術検定2級の過去問です。問題用紙・解答用紙・答えを回ごとにダウンロードできます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#111827;
+  --ink-2:#4a5162;
+  --ink-3:#828896;
+  --line:#e4e4e0;
+  --line-2:#cfcfc9;
+  --accent:#1f3fbf;
+  --accent-ink:#16308f;
+  --accent-soft:#eef1fe;
+  --sans:"Noto Sans JP",system-ui,sans-serif;
+  --serif:"Noto Serif JP",serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.7;
+  font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased;
+}
+h1,p,ul{margin:0}
+a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(22,48,143,.3)}
+a:hover{border-bottom-color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+header{padding:52px 0 0}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(26px,4.2vw,38px);
+  line-height:1.35;margin-top:14px;text-wrap:pretty;
+}
+.lead{max-width:62ch;color:var(--ink-2);margin-top:16px;font-size:14.5px;line-height:1.9;text-wrap:pretty}
+.meta{
+  display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
+  margin-top:24px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;
+}
+.meta b{color:var(--ink);font-weight:600}
+.meta .sep{width:3px;height:3px;border-radius:50%;background:var(--line-2)}
+
+main{padding:6px 0 0}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 0 6px}
+.bulk-btn{
+  display:inline-flex;align-items:center;gap:11px;
+  background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:3px;
+  padding:10px 16px;font-size:13.5px;font-weight:500;border-bottom:1px solid var(--ink);
+  transition:background .14s;
+}
+.bulk-btn:hover{background:#000;border-color:#000;color:#fff}
+.bulk-btn svg{width:19px;height:19px;flex:none;opacity:.9}
+.bulk-btn .txt{display:flex;flex-direction:column;line-height:1.35;text-align:left}
+.bulk-btn small{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;opacity:.65;font-weight:400;margin-top:1px}
+.bulk-note{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.rows{list-style:none;padding:0;margin:0}
+.row{
+  display:grid;grid-template-columns:210px minmax(0,1fr);gap:20px;align-items:start;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.r-when{min-width:0}
+.r-n{font-family:var(--mono);font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.3}
+.r-term{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
+.r-term b{color:var(--ink-2);font-weight:500}
+.files{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbtn{
+  display:inline-flex;align-items:baseline;gap:7px;
+  border:1px solid var(--line-2);border-radius:3px;background:#fff;
+  padding:7px 13px;font-size:13px;font-weight:500;color:var(--ink);
+  transition:border-color .12s,background .12s,color .12s;white-space:nowrap;
+}
+.fbtn small{font-family:var(--mono);font-size:9px;letter-spacing:.09em;color:var(--ink-3)}
+.fbtn:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.fbtn:hover small{color:var(--accent-ink);opacity:.75}
+.pending{
+  display:inline-flex;align-items:center;
+  padding:7px 13px;font-size:12.5px;color:var(--ink-3);
+  border:1px dashed var(--line-2);border-radius:3px;background:#fbfbf9;
+}
+.pending--future{color:var(--ink-2);background:#fff}
+.legend{
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;
+  padding:16px 0 0;font-size:12.5px;color:var(--ink-3);
+}
+.legend .pending{padding:2px 8px;font-size:11.5px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 52px;font-size:12.5px;color:var(--ink-3);line-height:1.9}
+footer b{color:var(--ink-2);font-weight:500}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  header{padding-top:34px}
+  .meta{gap:4px 14px;font-size:11px}
+  .meta .sep{display:none}
+  .row{grid-template-columns:1fr;gap:11px;padding:18px 0}
+  .r-when{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .r-term{margin-top:0}
+  .files{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .fbtn,.files .pending{justify-content:center;padding:9px 6px;font-size:12.5px}
+  .fbtn small{display:none}
+  .files .pending{grid-column:1 / -1;text-align:center}
+}
+@media print{
+  header{padding-top:0}
+  .fbtn{border-color:#999}
+  a{color:#000;border:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">情報技術検定 / 2級</div>
+    <h1>情報技術検定 2級 過去問</h1>
+    <p class="lead">
+      第66回から第76回までの問題用紙・解答用紙・答えです。
+      使う回のボタンを押すと、PDFがそのまま開きます（保存もできます）。
+    </p>
+    <div class="meta">
+      <span>公開 <b id="m-ready">10</b> 回</span><span class="sep"></span>
+      <span>全 <b id="m-all">12</b> 回</span><span class="sep"></span>
+      <span>合格基準 <b>70点</b> / 100点</span><span class="sep"></span>
+      <span>試験時間 <b>50分</b></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="bulk">
+      <a class="bulk-btn" href="pdfs/joho-kentei-2kyu-all.zip" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+        </svg>
+        <span class="txt">まとめてダウンロード<small id="bulk-count">ZIP</small></span>
+      </a>
+      <span class="bulk-note" id="bulk-note"></span>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <div class="legend">
+      <span>準備中 … まだPDFが入っていません</span>
+      <span>答え ＝ 標準解答（配点つき）</span>
+    </div>
+  </main>
+
+  <footer>
+    <b>出典</b>　情報技術検定は公益社団法人 全国工業高等学校長協会が実施しています。
+    試験日程・合格基準などの最新情報は公式の案内で確認してください。<br>
+    <a href="https://zenkoukyo.or.jp/index_kentei/kentei_list/" target="_blank" rel="noopener">全国工業高等学校長協会 検定一覧</a>
+  </footer>
+</div>
+<script>
+/* files の書き方：
+   "2":{ q:"pdfs/76-2-q.pdf", s:"pdfs/76-2-s.pdf", a:"pdfs/76-2-a.pdf" }
+   q=問題用紙  s=解答用紙  a=答え（標準解答）／無いものは書かなければ「準備中」になります。 */
+const EXAMS = [
+  { n:77, year:"令和8", term:"後期", note:"2027年1月実施予定", files:{} },
+  { n:76, year:"令和8", term:"前期", date:"2026.07.10", files:{ "2":{ q:"pdfs/76-2-q.pdf", s:"pdfs/76-2-s.pdf", a:"pdfs/76-2-a.pdf" } } },
+  { n:75, year:"令和7", term:"後期", files:{ "2":{ q:"pdfs/75-2-q.pdf", s:"pdfs/75-2-s.pdf", a:"pdfs/75-2-a.pdf" } } },
+  { n:74, year:"令和7", term:"前期", files:{ "2":{ q:"pdfs/74-2-q.pdf", s:"pdfs/74-2-s.pdf", a:"pdfs/74-2-a.pdf" } } },
+  { n:73, year:"令和6", term:"後期", files:{ "2":{ q:"pdfs/73-2-q.pdf", s:"pdfs/73-2-s.pdf", a:"pdfs/73-2-a.pdf" } } },
+  { n:72, year:"令和6", term:"前期", files:{ "2":{ q:"pdfs/72-2-q.pdf", s:"pdfs/72-2-s.pdf", a:"pdfs/72-2-a.pdf" } } },
+  { n:71, year:"令和5", term:"後期", files:{ "2":{ q:"pdfs/71-2-q.pdf", s:"pdfs/71-2-s.pdf", a:"pdfs/71-2-a.pdf" } } },
+  { n:70, year:"令和5", term:"前期", files:{ "2":{ q:"pdfs/70-2-q.pdf", s:"pdfs/70-2-s.pdf", a:"pdfs/70-2-a.pdf" } } },
+  { n:69, year:"令和4", term:"後期", files:{ "2":{ q:"pdfs/69-2-q.pdf", s:"pdfs/69-2-s.pdf", a:"pdfs/69-2-a.pdf" } } },
+  { n:68, year:"令和4", term:"前期", files:{ "2":{ q:"pdfs/68-2-q.pdf", s:"pdfs/68-2-s.pdf", a:"pdfs/68-2-a.pdf" } } },
+  { n:67, year:"令和3", term:"後期", files:{ "2":{ q:"pdfs/67-2-q.pdf", s:"pdfs/67-2-s.pdf", a:"pdfs/67-2-a.pdf" } } },
+  { n:66, year:"令和3", term:"前期", files:{ "2":{ q:"pdfs/66-2-q.pdf", s:"pdfs/66-2-s.pdf", a:"pdfs/66-2-a.pdf" } } }
+];
+const GRADE = "2";
+const LABEL = { q:["問題用紙","QUESTION"], s:["解答用紙","SHEET"], a:["答え","ANSWER"] };
+const ORDER = ["q","s","a"];
+
+function filesOf(r){ return (r.files && r.files[GRADE]) || {}; }
+function readyCount(r){ return ORDER.filter(k => filesOf(r)[k]).length; }
+
+function filesHTML(r){
+  const f = filesOf(r);
+  const ready = readyCount(r);
+
+  // 1件も無い回：まとめて「準備中」
+  if (ready === 0){
+    return r.note
+      ? `<span class="pending pending--future">${r.note}</span>`
+      : `<span class="pending">準備中</span>`;
+  }
+  // 一部だけある回：あるものはボタン、無いものは個別に「準備中」
+  return ORDER.map(k => f[k]
+    ? `<a class="fbtn" href="${f[k]}" target="_blank" rel="noopener">${LABEL[k][0]}<small>${LABEL[k][1]}</small></a>`
+    : `<span class="pending">${LABEL[k][0]}　準備中</span>`
+  ).join("");
+}
+
+document.getElementById("rows").innerHTML = EXAMS.map(r => `
+  <li class="row">
+    <div class="r-when">
+      <div class="r-n">第${r.n}回</div>
+      <div class="r-term"><b>${r.year}年度 ${r.term}</b>${r.date ? " ・ " + r.date : ""}</div>
+    </div>
+    <div class="files">${filesHTML(r)}</div>
+  </li>
+`).join("");
+
+const readyRounds = EXAMS.filter(r => readyCount(r) > 0);
+const totalFiles = EXAMS.reduce((sum, r) => sum + readyCount(r), 0);
+document.getElementById("m-all").textContent = EXAMS.length;
+document.getElementById("m-ready").textContent = readyRounds.length;
+document.getElementById("bulk-count").textContent = `${readyRounds.length}回分・${totalFiles}ファイル`;
+document.getElementById("bulk-note").textContent = "ZIPを展開して使ってください";
+</script>
+</body>
+</html>
