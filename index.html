@@ -76,7 +76,19 @@ main{padding:6px 0 0}
 .r-n{font-family:var(--mono);font-weight:600;font-size:16px;letter-spacing:-.01em;line-height:1.3}
 .r-term{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.5}
 .r-term b{color:var(--ink-2);font-weight:500}
+.r-main{display:flex;flex-direction:column;gap:9px;min-width:0}
 .files{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bundles{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.bundles .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;margin-right:2px}
+.zb{
+  display:inline-flex;align-items:baseline;gap:6px;
+  border:1px solid var(--line-2);border-radius:3px;background:#f7f7f4;
+  padding:5px 9px;font-size:11.5px;font-weight:500;color:var(--ink-2);
+  transition:border-color .12s,background .12s,color .12s;white-space:nowrap;
+}
+.zb small{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--ink-3)}
+.zb:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.zb:hover small{color:var(--accent-ink);opacity:.75}
 .fbtn{
   display:inline-flex;align-items:baseline;gap:7px;
   border:1px solid var(--line-2);border-radius:3px;background:#fff;
@@ -111,6 +123,9 @@ footer b{color:var(--ink-2);font-weight:500}
   .fbtn,.files .pending{justify-content:center;padding:9px 6px;font-size:12.5px}
   .fbtn small{display:none}
   .files .pending{grid-column:1 / -1;text-align:center}
+  .bundles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+  .bundles .lbl{grid-column:1 / -1;margin:2px 0 0}
+  .zb{justify-content:center;padding:8px 6px}
 }
 @media print{
   header{padding-top:0}
@@ -142,7 +157,7 @@ footer b{color:var(--ink-2);font-weight:500}
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
         </svg>
-        <span class="txt">まとめてダウンロード<small id="bulk-count">ZIP</small></span>
+        <span class="txt">すべての回をまとめて<small id="bulk-count">ZIP</small></span>
       </a>
       <span class="bulk-note" id="bulk-note"></span>
     </div>
@@ -201,13 +216,30 @@ function filesHTML(r){
   ).join("");
 }
 
+/* その回ぶんをZIPにまとめたリンク（3点セット／問題＋解答用紙） */
+function bundlesHTML(r){
+  const f = filesOf(r);
+  const has = ["q","s","a"].every(k => f[k]);
+  const has2 = ["q","s"].every(k => f[k]);
+  if (!has2) return "";
+  const item = (set, label) =>
+    `<a class="zb" href="pdfs/${r.n}-2-${set}.pdf" target="_blank" rel="noopener">${label}<small>PDF</small></a>`;
+  return `<div class="bundles"><span class="lbl">1つのPDFにまとめて</span>
+    ${has ? item("set3", "3点セット") : ""}
+    ${item("set2", "問題＋解答用紙")}
+  </div>`;
+}
+
 document.getElementById("rows").innerHTML = EXAMS.map(r => `
   <li class="row">
     <div class="r-when">
       <div class="r-n">第${r.n}回</div>
       <div class="r-term"><b>${r.year}年度 ${r.term}</b>${r.date ? " ・ " + r.date : ""}</div>
     </div>
-    <div class="files">${filesHTML(r)}</div>
+    <div class="r-main">
+      <div class="files">${filesHTML(r)}</div>
+      ${bundlesHTML(r)}
+    </div>
   </li>
 `).join("");
 
@@ -215,8 +247,8 @@ const readyRounds = EXAMS.filter(r => readyCount(r) > 0);
 const totalFiles = EXAMS.reduce((sum, r) => sum + readyCount(r), 0);
 document.getElementById("m-all").textContent = EXAMS.length;
 document.getElementById("m-ready").textContent = readyRounds.length;
-document.getElementById("bulk-count").textContent = `${readyRounds.length}回分・${totalFiles}ファイル`;
-document.getElementById("bulk-note").textContent = "ZIPを展開して使ってください";
+document.getElementById("bulk-count").textContent = `ZIP・${readyRounds.length}回分・${totalFiles}ファイル`;
+document.getElementById("bulk-note").textContent = "各回ごとの「1つにまとめたPDF」は、下の各行にあります";
 </script>
 </body>
 </html>
