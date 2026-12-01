@@ -11,6 +11,7 @@
 必要なもの: pip install pymupdf
 """
 
+import glob
 import os
 import re
 import sys
@@ -18,31 +19,15 @@ import zipfile
 
 import pymupdf
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[0])))
 PDF_DIR = os.path.join(ROOT, "pdfs")
 LABEL = {"q": "問題用紙", "s": "解答用紙", "a": "答え"}
-
-
-def read_exams():
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    rows = re.findall(
-        r'\{ n:(\d+), year:"[^"]*", term:"[^"]*"[^}]*?files:\{ "2":\{([^}]*)\} \} \}', html
-    )
-    out = []
-    for num, body in rows:
-        files = {}
-        for key in ("q", "s", "a"):
-            m = re.search(rf'{key}:"([^"]+)"', body)
-            if m:
-                files[key] = m.group(1)
-        out.append((num, files))
-    return out
 
 
 def merge(paths, out):
     doc = pymupdf.open()
     for p in paths:
-        src = pymupdf.open(os.path.join(ROOT, p))
+        src = pymupdf.open(p)
         doc.insert_pdf(src)
         src.close()
     doc.save(out, garbage=4, deflate=True)
@@ -50,37 +35,36 @@ def merge(paths, out):
 
 
 def main():
-    exams = read_exams()
-    if not exams:
-        sys.exit("index.html の EXAMS を読み取れませんでした。")
+    nums = []
+    for path in glob.glob(os.path.join(PDF_DIR, "*-2-q.pdf")):
+        m = re.search(r"(\d+)-2-q\.pdf$", path)
+        if m:
+            nums.append(int(m.group(1)))
+    nums.sort(reverse=True)
+    if not nums:
+        sys.exit("pdfs/ に <回>-2-q.pdf が見つかりません。")
 
     made = 0
     all_files = []
-    for num, files in exams:
-        for key in ("q", "s", "a"):
-            if key in files:
-                all_files.append(files[key])
+    for n in nums:
+        f = {k: os.path.join(PDF_DIR, f"{n}-2-{k}.pdf") for k in ("q", "s", "a")}
+        have = [k for k in ("q", "s", "a") if os.path.exists(f[k])]
+        all_files += [f[k] for k in have]
 
-        if all(k in files for k in ("q", "s", "a")):
-            merge([files[k] for k in ("q", "s", "a")],
-                  os.path.join(PDF_DIR, f"{num}-2-set3.pdf"))
+        if all(os.path.exists(f[k]) for k in ("q", "s", "a")):
+            merge([f[k] for k in ("q", "s", "a")], os.path.join(PDF_DIR, f"{n}-2-set3.pdf"))
             made += 1
-        if all(k in files for k in ("q", "s")):
-            merge([files[k] for k in ("q", "s")],
-                  os.path.join(PDF_DIR, f"{num}-2-set2.pdf"))
+        if all(os.path.exists(f[k]) for k in ("q", "s")):
+            merge([f[k] for k in ("q", "s")], os.path.join(PDF_DIR, f"{n}-2-set2.pdf"))
             made += 1
 
     with zipfile.ZipFile(os.path.join(PDF_DIR, "joho-kentei-2kyu-all.zip"),
                          "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path in all_files:
-            num = re.search(r"pdfs/(\d+)-2-(\w)\.pdf", path)
-            if not num:
-                continue
-            z.write(os.path.join(ROOT, path),
-                    f"第{num.group(1)}回_2級_{LABEL[num.group(2)]}.pdf")
+            m = re.search(r"(\d+)-2-(\w)\.pdf$", path)
+            z.write(path, f"第{m.group(1)}回_2級_{LABEL[m.group(2)]}.pdf")
 
     print(f"まとめPDF {made} 個 と 全回ZIP（{len(all_files)}ファイル）を作成しました。")
 
 
-if __name__ == "__main__":
-    main()
+main()
