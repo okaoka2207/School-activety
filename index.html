@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>情報技術検定 2級 過去問</title>
-<meta name="description" content="情報技術検定2級の過去問です。問題用紙・解答用紙・答えを回ごとにダウンロードできます。">
+<title>情報技術検定 過去問</title>
+<meta name="description" content="情報技術検定1級・2級・3級の過去問。問題用紙・解答用紙・答えを回ごとにダウンロードできます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
@@ -132,34 +132,49 @@ footer b{color:var(--ink-2);font-weight:500}
   .fbtn{border-color:#999}
   a{color:#000;border:0}
 }
+
+.tabs{display:flex;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;margin-top:22px}
+.tabs button{flex:1;padding:10px 6px;font-size:13px;font-weight:500;color:var(--ink-2);border-right:1px solid var(--line);background:#fff;line-height:1.4;text-align:center;transition:background .12s,color .12s}
+.tabs button:last-child{border-right:0}
+.tabs button small{display:block;font-size:9.5px;font-weight:400;color:var(--ink-3);margin-top:1px}
+.tabs button:hover{background:var(--paper-2)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs button[aria-selected="true"] small{color:rgba(255,255,255,.72)}
+@media (max-width:640px){
+  .tabs{flex-wrap:wrap}
+  .tabs button{flex:1 1 50%;border-bottom:1px solid var(--line)}
+  .tabs button:nth-child(2){border-right:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">情報技術検定 / 2級</div>
-    <h1>情報技術検定 2級 過去問</h1>
-    <p class="lead">
-      第54回から第76回までの問題用紙・解答用紙・答えです。
-      使う回のボタンを押すと、PDFがそのまま開きます（保存もできます）。
-    </p>
+    <div class="eyebrow">情報技術検定 / 第54回 – 第76回</div>
+    <h1>情報技術検定 過去問</h1>
+    <p class="lead">1級（Ⅰ・Ⅱ）・2級・3級の過去問を、回ごとに並べています。上のタブで級を選んでください。</p>
+    <div class="tabs" role="tablist" aria-label="級を選ぶ">
+      <button type="button" data-g="1a" aria-selected="false">1級Ⅰ<small>ハードウェア</small></button>
+      <button type="button" data-g="1b" aria-selected="false">1級Ⅱ<small>プログラミング</small></button>
+      <button type="button" data-g="2" aria-selected="true">2級<small>　</small></button>
+      <button type="button" data-g="3" aria-selected="false">3級<small>　</small></button>
+    </div>
     <div class="meta">
-      <span>公開 <b id="m-ready">10</b> 回</span><span class="sep"></span>
-      <span>全 <b id="m-all">12</b> 回</span><span class="sep"></span>
-      <span>合格基準 <b>70点</b> / 100点</span><span class="sep"></span>
-      <span>試験時間 <b>50分</b></span>
+      <span>公開 <b id="m-ready">23</b> 回</span><span class="sep"></span>
+      <span>全 <b id="m-all">23</b> 回</span><span class="sep"></span>
+      <span>合格基準 <b>70点</b> / 100点</span>
     </div>
   </header>
 
   <main>
-    <div class="bulk">
+    <div class="bulk" id="bulk">
       <a class="bulk-btn" href="pdfs/joho-kentei-2kyu-all.zip" download>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
         </svg>
-        <span class="txt">すべての回をまとめて<small id="bulk-count">ZIP</small></span>
+        <span class="txt">2級をすべてまとめて<small id="bulk-count">ZIP</small></span>
       </a>
-      <span class="bulk-note" id="bulk-note"></span>
+      <span class="bulk-note">各回ごとのまとめPDFは、下の各行にあります</span>
     </div>
     <ul class="rows" id="rows"></ul>
     <div class="legend">
@@ -175,92 +190,102 @@ footer b{color:var(--ink-2);font-weight:500}
   </footer>
 </div>
 <script>
-/* files の書き方：
-   "2":{ q:"pdfs/76-2-q.pdf", s:"pdfs/76-2-s.pdf", a:"pdfs/76-2-a.pdf" }
-   q=問題用紙  s=解答用紙  a=答え（標準解答）／無いものは書かなければ「準備中」になります。 */
 const EXAMS = [
-  { n:77, year:"令和8", term:"後期", note:"2027年1月実施予定", files:{} },
-  { n:76, year:"令和8", term:"前期", date:"2026.07.10", files:{ "2":{ q:"pdfs/76-2-q.pdf", s:"pdfs/76-2-s.pdf", a:"pdfs/76-2-a.pdf" } } },
-  { n:75, year:"令和7", term:"後期", files:{ "2":{ q:"pdfs/75-2-q.pdf", s:"pdfs/75-2-s.pdf", a:"pdfs/75-2-a.pdf" } } },
-  { n:74, year:"令和7", term:"前期", files:{ "2":{ q:"pdfs/74-2-q.pdf", s:"pdfs/74-2-s.pdf", a:"pdfs/74-2-a.pdf" } } },
-  { n:73, year:"令和6", term:"後期", files:{ "2":{ q:"pdfs/73-2-q.pdf", s:"pdfs/73-2-s.pdf", a:"pdfs/73-2-a.pdf" } } },
-  { n:72, year:"令和6", term:"前期", files:{ "2":{ q:"pdfs/72-2-q.pdf", s:"pdfs/72-2-s.pdf", a:"pdfs/72-2-a.pdf" } } },
-  { n:71, year:"令和5", term:"後期", files:{ "2":{ q:"pdfs/71-2-q.pdf", s:"pdfs/71-2-s.pdf", a:"pdfs/71-2-a.pdf" } } },
-  { n:70, year:"令和5", term:"前期", files:{ "2":{ q:"pdfs/70-2-q.pdf", s:"pdfs/70-2-s.pdf", a:"pdfs/70-2-a.pdf" } } },
-  { n:69, year:"令和4", term:"後期", files:{ "2":{ q:"pdfs/69-2-q.pdf", s:"pdfs/69-2-s.pdf", a:"pdfs/69-2-a.pdf" } } },
-  { n:68, year:"令和4", term:"前期", files:{ "2":{ q:"pdfs/68-2-q.pdf", s:"pdfs/68-2-s.pdf", a:"pdfs/68-2-a.pdf" } } },
-  { n:67, year:"令和3", term:"後期", files:{ "2":{ q:"pdfs/67-2-q.pdf", s:"pdfs/67-2-s.pdf", a:"pdfs/67-2-a.pdf" } } },
-  { n:66, year:"令和3", term:"前期", files:{ "2":{ q:"pdfs/66-2-q.pdf", s:"pdfs/66-2-s.pdf", a:"pdfs/66-2-a.pdf" } } },
-  { n:65, year:"令和2", term:"後期", files:{ "2":{ q:"pdfs/65-2-q.pdf", s:"pdfs/65-2-s.pdf", a:"pdfs/65-2-a.pdf" } } },
-  { n:64, year:"令和2", term:"前期", files:{ "2":{ q:"pdfs/64-2-q.pdf", s:"pdfs/64-2-s.pdf", a:"pdfs/64-2-a.pdf" } } },
-  { n:63, year:"令和元", term:"後期", files:{ "2":{ q:"pdfs/63-2-q.pdf", s:"pdfs/63-2-s.pdf", a:"pdfs/63-2-a.pdf" } } },
-  { n:62, year:"令和元", term:"前期", files:{ "2":{ q:"pdfs/62-2-q.pdf", s:"pdfs/62-2-s.pdf", a:"pdfs/62-2-a.pdf" } } },
-  { n:61, year:"平成30", term:"後期", files:{ "2":{ q:"pdfs/61-2-q.pdf", s:"pdfs/61-2-s.pdf", a:"pdfs/61-2-a.pdf" } } },
-  { n:60, year:"平成30", term:"前期", files:{ "2":{ q:"pdfs/60-2-q.pdf", s:"pdfs/60-2-s.pdf", a:"pdfs/60-2-a.pdf" } } },
-  { n:59, year:"平成29", term:"後期", files:{ "2":{ q:"pdfs/59-2-q.pdf", s:"pdfs/59-2-s.pdf", a:"pdfs/59-2-a.pdf" } } },
-  { n:58, year:"平成29", term:"前期", files:{ "2":{ q:"pdfs/58-2-q.pdf", s:"pdfs/58-2-s.pdf", a:"pdfs/58-2-a.pdf" } } },
-  { n:57, year:"平成28", term:"後期", files:{} },
-  { n:56, year:"平成28", term:"前期", files:{ "2":{ q:"pdfs/56-2-q.pdf", s:"pdfs/56-2-s.pdf", a:"pdfs/56-2-a.pdf" } } },
-  { n:55, year:"平成27", term:"後期", files:{ "2":{ q:"pdfs/55-2-q.pdf", s:"pdfs/55-2-s.pdf", a:"pdfs/55-2-a.pdf" } } },
-  { n:54, year:"平成27", term:"前期", files:{ "2":{ q:"pdfs/54-2-q.pdf", s:"pdfs/54-2-s.pdf", a:"pdfs/54-2-a.pdf" } } }
+  { n:76, year:"令和8", term:"前期", date:"2026.07.10", files:{ "1a":{q:"pdfs/76-1a-q.pdf", s:"pdfs/76-1a-s.pdf", a:"pdfs/76-1a-a.pdf"}, "1b":{q:"pdfs/76-1b-q.pdf", s:"pdfs/76-1b-s.pdf", a:"pdfs/76-1b-a.pdf"}, "2":{q:"pdfs/76-2-q.pdf", s:"pdfs/76-2-s.pdf", a:"pdfs/76-2-a.pdf"}, "3":{q:"pdfs/76-3-q.pdf", s:"pdfs/76-3-s.pdf", a:"pdfs/76-3-a.pdf"} } },
+  { n:75, year:"令和7", term:"後期", date:null, files:{ "1a":{q:"pdfs/75-1a-q.pdf", s:"pdfs/75-1a-s.pdf", a:"pdfs/75-1a-a.pdf"}, "1b":{q:"pdfs/75-1b-q.pdf", s:"pdfs/75-1b-s.pdf", a:"pdfs/75-1b-a.pdf"}, "2":{q:"pdfs/75-2-q.pdf", s:"pdfs/75-2-s.pdf", a:"pdfs/75-2-a.pdf"}, "3":{q:"pdfs/75-3-q.pdf", s:"pdfs/75-3-s.pdf", a:"pdfs/75-3-a.pdf"} } },
+  { n:74, year:"令和7", term:"前期", date:null, files:{ "1a":{q:"pdfs/74-1a-q.pdf", s:"pdfs/74-1a-s.pdf", a:"pdfs/74-1a-a.pdf"}, "1b":{q:"pdfs/74-1b-q.pdf", s:"pdfs/74-1b-s.pdf", a:"pdfs/74-1b-a.pdf"}, "2":{q:"pdfs/74-2-q.pdf", s:"pdfs/74-2-s.pdf", a:"pdfs/74-2-a.pdf"}, "3":{q:"pdfs/74-3-q.pdf", s:"pdfs/74-3-s.pdf", a:"pdfs/74-3-a.pdf"} } },
+  { n:73, year:"令和6", term:"後期", date:null, files:{ "1a":{q:"pdfs/73-1a-q.pdf", s:"pdfs/73-1a-s.pdf", a:"pdfs/73-1a-a.pdf"}, "1b":{q:"pdfs/73-1b-q.pdf", s:"pdfs/73-1b-s.pdf", a:"pdfs/73-1b-a.pdf"}, "2":{q:"pdfs/73-2-q.pdf", s:"pdfs/73-2-s.pdf", a:"pdfs/73-2-a.pdf"}, "3":{q:"pdfs/73-3-q.pdf", s:"pdfs/73-3-s.pdf", a:"pdfs/73-3-a.pdf"} } },
+  { n:72, year:"令和6", term:"前期", date:null, files:{ "1a":{q:"pdfs/72-1a-q.pdf", s:"pdfs/72-1a-s.pdf", a:"pdfs/72-1a-a.pdf"}, "1b":{q:"pdfs/72-1b-q.pdf", s:"pdfs/72-1b-s.pdf", a:"pdfs/72-1b-a.pdf"}, "2":{q:"pdfs/72-2-q.pdf", s:"pdfs/72-2-s.pdf", a:"pdfs/72-2-a.pdf"}, "3":{q:"pdfs/72-3-q.pdf", s:"pdfs/72-3-s.pdf", a:"pdfs/72-3-a.pdf"} } },
+  { n:71, year:"令和5", term:"後期", date:null, files:{ "1a":{q:"pdfs/71-1a-q.pdf", s:"pdfs/71-1a-s.pdf", a:"pdfs/71-1a-a.pdf"}, "1b":{q:"pdfs/71-1b-q.pdf", s:"pdfs/71-1b-s.pdf", a:"pdfs/71-1b-a.pdf"}, "2":{q:"pdfs/71-2-q.pdf", s:"pdfs/71-2-s.pdf", a:"pdfs/71-2-a.pdf"}, "3":{q:"pdfs/71-3-q.pdf", s:"pdfs/71-3-s.pdf", a:"pdfs/71-3-a.pdf"} } },
+  { n:70, year:"令和5", term:"前期", date:null, files:{ "1a":{q:"pdfs/70-1a-q.pdf", s:"pdfs/70-1a-s.pdf", a:"pdfs/70-1a-a.pdf"}, "1b":{q:"pdfs/70-1b-q.pdf", s:"pdfs/70-1b-s.pdf", a:"pdfs/70-1b-a.pdf"}, "2":{q:"pdfs/70-2-q.pdf", s:"pdfs/70-2-s.pdf", a:"pdfs/70-2-a.pdf"}, "3":{q:"pdfs/70-3-q.pdf", s:"pdfs/70-3-s.pdf", a:"pdfs/70-3-a.pdf"} } },
+  { n:69, year:"令和4", term:"後期", date:null, files:{ "1a":{q:"pdfs/69-1a-q.pdf", s:"pdfs/69-1a-s.pdf", a:"pdfs/69-1a-a.pdf"}, "1b":{q:"pdfs/69-1b-q.pdf", s:"pdfs/69-1b-s.pdf", a:"pdfs/69-1b-a.pdf"}, "2":{q:"pdfs/69-2-q.pdf", s:"pdfs/69-2-s.pdf", a:"pdfs/69-2-a.pdf"}, "3":{q:"pdfs/69-3-q.pdf", s:"pdfs/69-3-s.pdf", a:"pdfs/69-3-a.pdf"} } },
+  { n:68, year:"令和4", term:"前期", date:null, files:{ "1a":{q:"pdfs/68-1a-q.pdf", s:"pdfs/68-1a-s.pdf", a:"pdfs/68-1a-a.pdf"}, "1b":{q:"pdfs/68-1b-q.pdf", s:"pdfs/68-1b-s.pdf", a:"pdfs/68-1b-a.pdf"}, "2":{q:"pdfs/68-2-q.pdf", s:"pdfs/68-2-s.pdf", a:"pdfs/68-2-a.pdf"}, "3":{q:"pdfs/68-3-q.pdf", s:"pdfs/68-3-s.pdf", a:"pdfs/68-3-a.pdf"} } },
+  { n:67, year:"令和3", term:"後期", date:null, files:{ "1a":{q:"pdfs/67-1a-q.pdf", s:"pdfs/67-1a-s.pdf", a:"pdfs/67-1a-a.pdf"}, "1b":{q:"pdfs/67-1b-q.pdf", s:"pdfs/67-1b-s.pdf", a:"pdfs/67-1b-a.pdf"}, "2":{q:"pdfs/67-2-q.pdf", s:"pdfs/67-2-s.pdf", a:"pdfs/67-2-a.pdf"}, "3":{q:"pdfs/67-3-q.pdf", s:"pdfs/67-3-s.pdf", a:"pdfs/67-3-a.pdf"} } },
+  { n:66, year:"令和3", term:"前期", date:null, files:{ "1a":{q:"pdfs/66-1a-q.pdf", s:"pdfs/66-1a-s.pdf", a:"pdfs/66-1a-a.pdf"}, "1b":{q:"pdfs/66-1b-q.pdf", s:"pdfs/66-1b-s.pdf", a:"pdfs/66-1b-a.pdf"}, "2":{q:"pdfs/66-2-q.pdf", s:"pdfs/66-2-s.pdf", a:"pdfs/66-2-a.pdf"}, "3":{q:"pdfs/66-3-q.pdf", s:"pdfs/66-3-s.pdf", a:"pdfs/66-3-a.pdf"} } },
+  { n:65, year:"令和2", term:"後期", date:null, files:{ "1a":{q:"pdfs/65-1a-q.pdf", s:"pdfs/65-1a-s.pdf", a:"pdfs/65-1a-a.pdf"}, "1b":{q:"pdfs/65-1b-q.pdf", s:"pdfs/65-1b-s.pdf", a:"pdfs/65-1b-a.pdf"}, "2":{q:"pdfs/65-2-q.pdf", s:"pdfs/65-2-s.pdf", a:"pdfs/65-2-a.pdf"}, "3":{q:"pdfs/65-3-q.pdf", s:"pdfs/65-3-s.pdf", a:"pdfs/65-3-a.pdf"} } },
+  { n:64, year:"令和2", term:"前期", date:null, files:{ "1a":{q:"pdfs/64-1a-q.pdf", s:"pdfs/64-1a-s.pdf", a:"pdfs/64-1a-a.pdf"}, "1b":{q:"pdfs/64-1b-q.pdf", s:"pdfs/64-1b-s.pdf", a:"pdfs/64-1b-a.pdf"}, "2":{q:"pdfs/64-2-q.pdf", s:"pdfs/64-2-s.pdf", a:"pdfs/64-2-a.pdf"}, "3":{q:"pdfs/64-3-q.pdf", s:"pdfs/64-3-s.pdf", a:"pdfs/64-3-a.pdf"} } },
+  { n:63, year:"令和元", term:"後期", date:null, files:{ "1a":{q:"pdfs/63-1a-q.pdf", s:"pdfs/63-1a-s.pdf", a:"pdfs/63-1a-a.pdf"}, "1b":{q:"pdfs/63-1b-q.pdf", s:"pdfs/63-1b-s.pdf", a:"pdfs/63-1b-a.pdf"}, "2":{q:"pdfs/63-2-q.pdf", s:"pdfs/63-2-s.pdf", a:"pdfs/63-2-a.pdf"}, "3":{q:"pdfs/63-3-q.pdf", s:"pdfs/63-3-s.pdf", a:"pdfs/63-3-a.pdf"} } },
+  { n:62, year:"令和元", term:"前期", date:null, files:{ "1a":{q:"pdfs/62-1a-q.pdf", s:"pdfs/62-1a-s.pdf", a:"pdfs/62-1a-a.pdf"}, "1b":{q:"pdfs/62-1b-q.pdf", s:"pdfs/62-1b-s.pdf", a:"pdfs/62-1b-a.pdf"}, "2":{q:"pdfs/62-2-q.pdf", s:"pdfs/62-2-s.pdf", a:"pdfs/62-2-a.pdf"}, "3":{q:"pdfs/62-3-q.pdf", s:"pdfs/62-3-s.pdf", a:"pdfs/62-3-a.pdf"} } },
+  { n:61, year:"平成30", term:"後期", date:null, files:{ "1a":{q:"pdfs/61-1a-q.pdf", s:"pdfs/61-1a-s.pdf", a:"pdfs/61-1a-a.pdf"}, "1b":{q:"pdfs/61-1b-q.pdf", s:"pdfs/61-1b-s.pdf", a:"pdfs/61-1b-a.pdf"}, "2":{q:"pdfs/61-2-q.pdf", s:"pdfs/61-2-s.pdf", a:"pdfs/61-2-a.pdf"}, "3":{q:"pdfs/61-3-q.pdf", s:"pdfs/61-3-s.pdf", a:"pdfs/61-3-a.pdf"} } },
+  { n:60, year:"平成30", term:"前期", date:null, files:{ "1a":{q:"pdfs/60-1a-q.pdf", s:"pdfs/60-1a-s.pdf", a:"pdfs/60-1a-a.pdf"}, "1b":{q:"pdfs/60-1b-q.pdf", s:"pdfs/60-1b-s.pdf", a:"pdfs/60-1b-a.pdf"}, "2":{q:"pdfs/60-2-q.pdf", s:"pdfs/60-2-s.pdf", a:"pdfs/60-2-a.pdf"}, "3":{q:"pdfs/60-3-q.pdf", s:"pdfs/60-3-s.pdf", a:"pdfs/60-3-a.pdf"} } },
+  { n:59, year:"平成29", term:"後期", date:null, files:{ "1a":{q:"pdfs/59-1a-q.pdf", s:"pdfs/59-1a-s.pdf", a:"pdfs/59-1a-a.pdf"}, "1b":{q:"pdfs/59-1b-q.pdf", s:"pdfs/59-1b-s.pdf", a:"pdfs/59-1b-a.pdf"}, "2":{q:"pdfs/59-2-q.pdf", s:"pdfs/59-2-s.pdf", a:"pdfs/59-2-a.pdf"}, "3":{q:"pdfs/59-3-q.pdf", s:"pdfs/59-3-s.pdf", a:"pdfs/59-3-a.pdf"} } },
+  { n:58, year:"平成29", term:"前期", date:null, files:{ "1a":{q:"pdfs/58-1a-q.pdf", s:"pdfs/58-1a-s.pdf", a:"pdfs/58-1a-a.pdf"}, "1b":{q:"pdfs/58-1b-q.pdf", s:"pdfs/58-1b-s.pdf", a:"pdfs/58-1b-a.pdf"}, "2":{q:"pdfs/58-2-q.pdf", s:"pdfs/58-2-s.pdf", a:"pdfs/58-2-a.pdf"}, "3":{q:"pdfs/58-3-q.pdf", s:"pdfs/58-3-s.pdf", a:"pdfs/58-3-a.pdf"} } },
+  { n:57, year:"平成28", term:"後期", date:null, files:{ "1a":{q:"pdfs/57-1a-q.pdf", s:"pdfs/57-1a-s.pdf", a:"pdfs/57-1a-a.pdf"}, "1b":{q:"pdfs/57-1b-q.pdf", s:"pdfs/57-1b-s.pdf", a:"pdfs/57-1b-a.pdf"}, "2":{q:"pdfs/57-2-q.pdf", s:"pdfs/57-2-s.pdf", a:"pdfs/57-2-a.pdf"}, "3":{q:"pdfs/57-3-q.pdf", s:"pdfs/57-3-s.pdf", a:"pdfs/57-3-a.pdf"} } },
+  { n:56, year:"平成28", term:"前期", date:null, files:{ "1a":{q:"pdfs/56-1a-q.pdf", s:"pdfs/56-1a-s.pdf", a:"pdfs/56-1a-a.pdf"}, "1b":{q:"pdfs/56-1b-q.pdf", s:"pdfs/56-1b-s.pdf", a:"pdfs/56-1b-a.pdf"}, "2":{q:"pdfs/56-2-q.pdf", s:"pdfs/56-2-s.pdf", a:"pdfs/56-2-a.pdf"}, "3":{q:"pdfs/56-3-q.pdf", s:"pdfs/56-3-s.pdf", a:"pdfs/56-3-a.pdf"} } },
+  { n:55, year:"平成27", term:"後期", date:null, files:{ "1a":{q:"pdfs/55-1a-q.pdf", s:"pdfs/55-1a-s.pdf", a:"pdfs/55-1a-a.pdf"}, "1b":{q:"pdfs/55-1b-q.pdf", s:"pdfs/55-1b-s.pdf", a:"pdfs/55-1b-a.pdf"}, "2":{q:"pdfs/55-2-q.pdf", s:"pdfs/55-2-s.pdf", a:"pdfs/55-2-a.pdf"}, "3":{q:"pdfs/55-3-q.pdf", s:"pdfs/55-3-s.pdf", a:"pdfs/55-3-a.pdf"} } },
+  { n:54, year:"平成27", term:"前期", date:null, files:{ "1a":{q:"pdfs/54-1a-q.pdf", s:"pdfs/54-1a-s.pdf", a:"pdfs/54-1a-a.pdf"}, "1b":{q:"pdfs/54-1b-q.pdf", s:"pdfs/54-1b-s.pdf", a:"pdfs/54-1b-a.pdf"}, "2":{q:"pdfs/54-2-q.pdf", s:"pdfs/54-2-s.pdf", a:"pdfs/54-2-a.pdf"}, "3":{q:"pdfs/54-3-q.pdf", s:"pdfs/54-3-s.pdf", a:"pdfs/54-3-a.pdf"} } }
 ];
-const GRADE = "2";
-const LABEL = { q:["問題用紙","QUESTION"], s:["解答用紙","SHEET"], a:["答え","ANSWER"] };
+
+
+const GRADES = [
+  { key:"1a", label:"1級Ⅰ", note:"ハードウェア" },
+  { key:"1b", label:"1級Ⅱ", note:"プログラミング" },
+  { key:"2",  label:"2級",  note:"" },
+  { key:"3",  label:"3級",  note:"" }
+];
+const KIND = { q:"問題用紙", s:"解答用紙", a:"答え" };
 const ORDER = ["q","s","a"];
 
-function filesOf(r){ return (r.files && r.files[GRADE]) || {}; }
-function readyCount(r){ return ORDER.filter(k => filesOf(r)[k]).length; }
+const state = { grade: "2" };
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 
-function filesHTML(r){
-  const f = filesOf(r);
-  const ready = readyCount(r);
+const filesOf = (r,g) => (r.files && r.files[g]) || {};
+const readyCount = (r,g) => ORDER.filter(k => filesOf(r,g)[k]).length;
 
-  // 1件も無い回：まとめて「準備中」
-  if (ready === 0){
-    return r.note
-      ? `<span class="pending pending--future">${r.note}</span>`
-      : `<span class="pending">準備中</span>`;
-  }
-  // 一部だけある回：あるものはボタン、無いものは個別に「準備中」
+function fileButtons(r,g){
+  const f = filesOf(r,g);
+  const ready = ORDER.filter(k => f[k]);
+  if (!ready.length) return `<span class="pending">準備中</span>`;
   return ORDER.map(k => f[k]
-    ? `<a class="fbtn" href="${f[k]}" target="_blank" rel="noopener">${LABEL[k][0]}<small>${LABEL[k][1]}</small></a>`
-    : `<span class="pending">${LABEL[k][0]}　準備中</span>`
+    ? `<a class="fbtn" href="${f[k]}" target="_blank" rel="noopener">${KIND[k]}<small>PDF</small></a>`
+    : `<span class="pending">${KIND[k]}　準備中</span>`
   ).join("");
 }
-
-/* その回ぶんをZIPにまとめたリンク（3点セット／問題＋解答用紙） */
-function bundlesHTML(r){
-  const f = filesOf(r);
-  const has = ["q","s","a"].every(k => f[k]);
-  const has2 = ["q","s"].every(k => f[k]);
-  if (!has2) return "";
-  const item = (set, label) =>
-    `<a class="zb" href="pdfs/${r.n}-2-${set}.pdf" target="_blank" rel="noopener">${label}<small>PDF</small></a>`;
+function bundlesHTML(r,g){
+  if (g !== "2") return "";
+  const f = filesOf(r,g);
+  if (!(f.q && f.s)) return "";
+  const has3 = !!(f.a);
   return `<div class="bundles"><span class="lbl">1つのPDFにまとめて</span>
-    ${has ? item("set3", "3点セット") : ""}
-    ${item("set2", "問題＋解答用紙")}
+    ${has3 ? `<a class="zb" href="pdfs/${r.n}-2-set3.pdf" target="_blank" rel="noopener">3点セット<small>PDF</small></a>` : ""}
+    <a class="zb" href="pdfs/${r.n}-2-set2.pdf" target="_blank" rel="noopener">問題＋解答用紙<small>PDF</small></a>
   </div>`;
 }
 
-document.getElementById("rows").innerHTML = EXAMS.map(r => `
-  <li class="row">
-    <div class="r-when">
-      <div class="r-n">第${r.n}回</div>
-      <div class="r-term"><b>${r.year}年度 ${r.term}</b>${r.date ? " ・ " + r.date : ""}</div>
-    </div>
-    <div class="r-main">
-      <div class="files">${filesHTML(r)}</div>
-      ${bundlesHTML(r)}
-    </div>
-  </li>
-`).join("");
+function render(){
+  $$(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.g === state.grade)));
+  const g = state.grade;
+  const list = EXAMS.filter(r => filesOf(r,g));
+  const rows = (list.length ? list : EXAMS).map(r => `
+    <li class="row">
+      <div class="r-when">
+        <div class="r-n">第${r.n}回</div>
+        <div class="r-term"><b>${r.year}年度 ${r.term}</b>${r.date ? " ・ " + r.date : ""}</div>
+      </div>
+      <div class="r-main">
+        <div class="files">${fileButtons(r,g)}</div>
+        ${bundlesHTML(r,g)}
+      </div>
+    </li>`).join("");
+  $("#rows").innerHTML = rows;
+  const done = EXAMS.filter(r => readyCount(r,g) > 0).length;
+  $("#m-ready").textContent = done;
+  $("#m-all").textContent = EXAMS.length;
+  const bulk = $("#bulk");
+  if (g === "2"){
+    bulk.hidden = false;
+    $("#bulk-count").textContent = `ZIP・${done}回分`;
+  } else {
+    bulk.hidden = true;
+  }
+}
+$$(".tabs button").forEach(b => b.addEventListener("click", () => { state.grade = b.dataset.g; render(); }));
 
-const readyRounds = EXAMS.filter(r => readyCount(r) > 0);
-const totalFiles = EXAMS.reduce((sum, r) => sum + readyCount(r), 0);
-document.getElementById("m-all").textContent = EXAMS.length;
-document.getElementById("m-ready").textContent = readyRounds.length;
-document.getElementById("bulk-count").textContent = `ZIP・${readyRounds.length}回分・${totalFiles}ファイル`;
-document.getElementById("bulk-note").textContent = "各回ごとの「1つにまとめたPDF」は、下の各行にあります";
+const readyAll = EXAMS.length;
+document.getElementById("m-all").textContent = readyAll;
+render();
+
 </script>
 </body>
 </html>
